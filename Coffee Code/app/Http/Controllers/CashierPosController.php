@@ -1,0 +1,38 @@
+<?php
+namespace App\Http\Controllers;
+use App\Models\{CoffeeTable,DeliveryArea,MenuCategory,MenuItem,Order};
+use Illuminate\Http\{RedirectResponse,Request};
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\{Rule,ValidationException};
+use Illuminate\View\View;
+
+class CashierPosController extends Controller
+{
+    public function create(): View { return view('cashier.pos',$this->viewData()); }
+    public function load(Order $order):View { abort_unless(in_array($order->source,['website','general_qr','table_qr'],true)&&$order->status==='accepted',403);return view('cashier.pos',$this->viewData($order->load('items'))); }
+    private function viewData(?Order $order=null):array{return ['editingOrder'=>$order,'preloadItems'=>$order?$order->items->map(fn($i)=>['id'=>$i->menu_item_id,'name'=>$i->item_name_snapshot,'price'=>(float)$i->unit_price_snapshot,'qty'=>$i->quantity])->values()->all():[],'categories'=>MenuCategory::with(['items'=>fn($q)=>$q->where('active',true)->where('available',true)->orderBy('sort_order')])->where('active',true)->orderBy('sort_order')->get(),'tables'=>CoffeeTable::where('is_active',true)->orderBy('sort_order')->get(),'areas'=>DeliveryArea::where('is_active',true)->orderBy('sort_order')->get()];}
+    public function store(Request $request): RedirectResponse
+    {
+        $data=$request->validate(['order_type'=>['required',Rule::in(['dine_in','takeaway','delivery'])],'customer_name'=>'nullable|string|max:100','phone'=>'nullable|string|max:30','coffee_table_id'=>'nullable|required_if:order_type,dine_in|exists:coffee_tables,id','delivery_area_id'=>'nullable|required_if:order_type,delivery|exists:delivery_areas,id','delivery_address'=>'nullable|string|max:500','payment_method'=>['required',Rule::in(['cash','card','other','cash_on_delivery'])],'discount_type'=>['nullable',Rule::in(['fixed','percent'])],'discount_value'=>'nullable|required_with:discount_type|numeric|min:0.01','discount_reason'=>'nullable|required_with:discount_type|string|max:250','items'=>'required|array|min:1','items.*.id'=>'required|integer|distinct','items.*.quantity'=>'required|integer|min:1|max:50']);
+        if($data['order_type']==='delivery'&&(!$data['customer_name']||!$data['phone'])) throw ValidationException::withMessages(['customer_name'=>'Delivery requires customer name and phone.']);
+        $requested=collect($data['items'])->keyBy('id'); $menu=MenuItem::whereIn('id',$requested->keys())->where('active',true)->where('available',true)->get()->keyBy('id');
+        if($menu->count()!==$requested->count()) throw ValidationException::withMessages(['items'=>'An item is unavailable.']);
+        $order=DB::transaction(function()use($data,$requested,$menu,$request){
+            $subtotal=round($requested->sum(fn($row)=>(float)$menu[$row['id']]->price*$row['quantity']),2); $table=$data['order_type']==='dine_in'?CoffeeTable::where('is_active',true)->findOrFail($data['coffee_table_id']):null; $area=$data['order_type']==='delivery'?DeliveryArea::where('is_active',true)->findOrFail($data['delivery_area_id']):null;
+            // Delivery areas are service regions only; they never alter pricing.
+            $value=(float)($data['discount_value']??0); if(($data['discount_type']??null)==='percent'&&$value>20&&!$request->user()->isSuperAdmin()) throw ValidationException::withMessages(['discount_value'=>'Cashier percentage discounts cannot exceed 20%.']);
+            $discount=($data['discount_type']??null)==='percent'?round($subtotal*min($value,100)/100,2):min($value,$subtotal); $fee=0; $paid=$data['payment_method']!=='cash_on_delivery';
+            $order=Order::create(['public_reference'=>$this->reference(),'customer_name'=>($data['customer_name']??null)?:'Walk-in','phone'=>($data['phone']??null)?:'—','order_type'=>$data['order_type'],'coffee_table_id'=>$table?->id,'table_number'=>$table?->table_number,'table_name_snapshot'=>$table?->name,'table_number_snapshot'=>$table?->table_number,'delivery_area_id'=>$area?->id,'delivery_area_snapshot'=>$area?->name,'delivery_address'=>$data['delivery_address']??null,'subtotal'=>$subtotal,'delivery_fee'=>$fee,'discount_amount'=>$discount,'discount_type'=>$data['discount_type']??null,'discount_reason'=>$data['discount_reason']??null,'discounted_by'=>$discount?$request->user()->id:null,'grand_total'=>round($subtotal+$fee-$discount,2),'source'=>'cashier_pos','payment_method'=>$data['payment_method'],'payment_status'=>$paid?'paid':'unpaid','paid_at'=>$paid?now():null,'paid_by'=>$paid?$request->user()->id:null,'status'=>'preparing','ordered_at'=>now()]);
+            foreach($requested as $id=>$row){$item=$menu[$id];$order->items()->create(['menu_item_id'=>$id,'item_name_snapshot'=>$item->name,'unit_price_snapshot'=>$item->price,'quantity'=>$row['quantity'],'line_total'=>(float)$item->price*$row['quantity']]);} $order->statusEvents()->create(['to_status'=>'preparing','changed_by_user_id'=>$request->user()->id,'created_at'=>now()]); return $order;
+        }); return redirect()->route('cashier.orders.receipt',$order)->with('success',"{$order->public_reference} created. Print receipt when ready.");
+    }
+    public function update(Request $request,Order $order):RedirectResponse
+    {
+        abort_unless($order->status==='accepted'&&in_array($order->source,['website','general_qr','table_qr'],true),403);
+        $data=$request->validate(['customer_name'=>'required|string|max:100','phone'=>'required|string|max:30','order_type'=>['required',Rule::in(['dine_in','takeaway','delivery'])],'coffee_table_id'=>'nullable|required_if:order_type,dine_in|exists:coffee_tables,id','delivery_area_id'=>'nullable|required_if:order_type,delivery|exists:delivery_areas,id','note'=>'nullable|string|max:500','payment_method'=>['nullable',Rule::in(['cash','card','other'])],'items'=>'required|array|min:1','items.*.id'=>'required|integer|distinct','items.*.quantity'=>'required|integer|min:1|max:50']);
+        $requested=collect($data['items'])->keyBy('id');$menu=MenuItem::whereIn('id',$requested->keys())->where('active',true)->where('available',true)->get()->keyBy('id');if($menu->count()!==$requested->count())throw ValidationException::withMessages(['items'=>'An item is unavailable.']);
+        DB::transaction(function()use($order,$data,$requested,$menu){$subtotal=round($requested->sum(fn($row)=>(float)$menu[$row['id']]->price*$row['quantity']),2);$table=$data['order_type']==='dine_in'?CoffeeTable::where('is_active',true)->findOrFail($data['coffee_table_id']):null;$area=$data['order_type']==='delivery'?DeliveryArea::where('is_active',true)->findOrFail($data['delivery_area_id']):null;$order->update(['customer_name'=>$data['customer_name'],'phone'=>$data['phone'],'order_type'=>$data['order_type'],'coffee_table_id'=>$table?->id,'table_name_snapshot'=>$table?->name,'table_number_snapshot'=>$table?->table_number,'delivery_area_id'=>$area?->id,'delivery_area_snapshot'=>$area?->name,'note'=>$data['note']??null,'payment_method'=>$data['payment_method']??$order->payment_method,'subtotal'=>$subtotal,'delivery_fee'=>0,'grand_total'=>round($subtotal-(float)$order->discount_amount,2)]);$order->items()->delete();foreach($requested as$id=>$row){$item=$menu[$id];$order->items()->create(['menu_item_id'=>$id,'item_name_snapshot'=>$item->name,'unit_price_snapshot'=>$item->price,'quantity'=>$row['quantity'],'line_total'=>(float)$item->price*$row['quantity']]);}});
+        return redirect()->route('cashier.pos.load',$order)->with('success','Order updated.');
+    }
+    private function reference():string { do{$reference='CC-'.strtoupper(substr(bin2hex(random_bytes(4)),0,6));}while(Order::where('public_reference',$reference)->exists()); return $reference; }
+}

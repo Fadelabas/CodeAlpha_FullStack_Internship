@@ -1,0 +1,13 @@
+{
+  "name": "Coffee Code Orders",
+  "short_name": "CC Orders",
+  "start_url": "/cashier?status=new",
+  "scope": "/cashier",
+  "display": "standalone",
+  "background_color": "#ede5d9",
+  "theme_color": "#17130f",
+  "icons": [
+    {"src":"/images/pwa/cc-orders-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"/images/pwa/cc-orders-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

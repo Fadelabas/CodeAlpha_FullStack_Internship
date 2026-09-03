@@ -1,0 +1,1 @@
+[data-checkout-form] [hidden]{display:none!important}.checkout-error:not(:empty){color:#a52525;background:#fff1ef;border-left:3px solid #a52525;padding:.7rem}.checkout-system input.field-error,.checkout-system select.field-error,.checkout-system textarea.field-error{border-color:#a52525}

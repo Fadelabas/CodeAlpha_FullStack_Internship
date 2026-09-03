@@ -1,0 +1,17 @@
+@php($historyMode = request('status') === 'history')
+@forelse($orders as $order)
+@php($eventAt = $order->status === 'accepted' ? $order->accepted_at : ($order->status === 'cancelled' ? $order->cancelled_at : $order->ordered_at))
+<article class="order-card status-{{ $order->status }}" data-order-id="{{ $order->id }}" @if(request('order') == $order->id) data-highlighted @endif>
+ <header><div><span class="order-type-priority">@if($order->normalizedType() === 'dine_in')TABLE {{ $order->table_number_snapshot ?: $order->table_name_snapshot }}@else{{ strtoupper($order->normalizedType()) }}@endif</span><h3>{{ $order->public_reference }}</h3></div><time datetime="{{ $eventAt?->toIso8601String() }}">{{ $historyMode ? $eventAt?->format('M j, Y · g:i A') : $eventAt?->diffForHumans() }}</time></header>
+ <div class="order-badges"><b>{{ $order->source === 'table_qr' ? 'TABLE QR' : ($order->source === 'general_qr' ? 'GENERAL QR' : 'WEBSITE') }}</b><b>{{ strtoupper($order->status) }}</b>@if($order->delivery_area_snapshot)<b>{{ $order->delivery_area_snapshot }}</b>@endif</div>
+ <div class="order-contact"><strong>{{ $order->customer_name }}</strong>@if($order->phone && $order->phone !== '—')<a href="tel:{{ preg_replace('/[^+\d]/', '', $order->phone) }}"><span>{{ $order->phone }}</span><b>Call</b></a>@endif</div>
+ <ul class="order-items">@foreach($order->items as $item)<li><img src="{{ $item->menuItem?->image_url ?: asset('reference/coffee-code-logo-512.png') }}" alt="" loading="lazy" width="56" height="56"><span><strong>{{ $item->quantity }}×</strong> {{ $item->item_name_snapshot }}</span><span>${{ number_format((float) $item->line_total, 2) }}</span></li>@endforeach</ul>
+ @if($order->note)<p class="order-note">{{ $order->note }}</p>@endif<div class="order-total"><span>Total</span><strong>${{ number_format((float) ($order->grand_total ?: $order->subtotal), 2) }}</strong></div>
+ @if($order->status === 'accepted')<p class="order-handled">Accepted {{ $historyMode ? $order->accepted_at?->format('M j, Y · g:i A') : $order->accepted_at?->diffForHumans() }} by {{ $order->accepter?->name ?? 'staff' }}</p>@endif
+ @if($order->status === 'cancelled')<p class="order-handled">Cancelled {{ $historyMode ? $order->cancelled_at?->format('M j, Y · g:i A') : $order->cancelled_at?->diffForHumans() }} by {{ $order->canceller?->name ?? 'staff' }}<br><strong>{{ $order->cancellation_reason }}</strong></p>@endif
+ @if(auth()->user()->role === 'cashier' && $order->status === 'new')<form method="post" action="{{ route('cashier.orders.accept', $order) }}">@csrf<button class="admin-button order-accept">Accept Order</button></form>@endif
+ @if(auth()->user()->role === 'cashier' && in_array($order->status, ['new','accepted'], true))<form class="order-cancel" method="post" action="{{ route('cashier.orders.update', $order) }}">@csrf @method('patch')<input type="hidden" name="status" value="cancelled"><select name="cancellation_reason" required><option value="">Cancellation reason…</option><option>Customer cancelled</option><option>Could not reach customer</option><option>Duplicate order</option><option>Item unavailable</option><option>Wrong order</option><option>Other</option></select><button>Cancel</button></form>@endif
+</article>
+@empty
+<div class="empty-state"><strong>{{ $historyMode ? 'No orders match these filters.' : 'No orders in this view.' }}</strong>@if($historyMode)<a href="{{ route('cashier.orders.index', ['status'=>'history']) }}">Reset Filters</a>@endif</div>
+@endforelse

@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "brand": "Coffee Code",
+    "currency": "USD",
+    "demo_data": true,
+    "note": "Starter/demo names and prices. Replace from admin when the real menu is available."
+  },
+  "categories": [
+    {
+      "name": "Hot Coffee",
+      "slug": "hot-coffee",
+      "items": [
+        {
+          "name": "Espresso",
+          "price": 1.5,
+          "description": "Rich, concentrated espresso shot."
+        },
+        {
+          "name": "Double Espresso",
+          "price": 2.0,
+          "description": "A stronger double shot for a bold start."
+        },
+        {
+          "name": "Americano",
+          "price": 2.25,
+          "description": "Espresso lengthened with hot water."
+        },
+        {
+          "name": "Cappuccino",
+          "price": 3.25,
+          "description": "Espresso, steamed milk and silky foam."
+        },
+        {
+          "name": "Caffè Latte",
+          "price": 3.5,
+          "description": "Smooth espresso with steamed milk."
+        },
+        {
+          "name": "Flat White",
+          "price": 3.75,
+          "description": "Double espresso with velvety microfoam."
+        },
+        {
+          "name": "Mocha",
+          "price": 4.0,
+          "description": "Espresso, chocolate and steamed milk."
+        }
+      ]
+    },
+    {
+      "name": "Iced Coffee",
+      "slug": "iced-coffee",
+      "items": [
+        {
+          "name": "Iced Americano",
+          "price": 2.75,
+          "description": "Chilled espresso over ice."
+        },
+        {
+          "name": "Iced Latte",
+          "price": 3.75,
+          "description": "Espresso, cold milk and ice.",
+          "badge": "Popular"
+        },
+        {
+          "name": "Iced Caramel Latte",
+          "price": 4.25,
+          "description": "Iced latte finished with caramel."
+        },
+        {
+          "name": "Iced Spanish Latte",
+          "price": 4.5,
+          "description": "Creamy, sweet and balanced.",
+          "badge": "Best Seller"
+        },
+        {
+          "name": "Iced Mocha",
+          "price": 4.25,
+          "description": "Chocolate, espresso, milk and ice."
+        }
+      ]
+    },
+    {
+      "name": "Coffee Code Signatures",
+      "slug": "signatures",
+      "items": [
+        {
+          "name": "Coffee Code Signature",
+          "price": 4.75,
+          "description": "Our house creamy coffee recipe.",
+          "badge": "Signature"
+        },
+        {
+          "name": "Pistachio Latte",
+          "price": 5.0,
+          "description": "Nutty pistachio with espresso and milk.",
+          "badge": "Featured"
+        },
+        {
+          "name": "Lotus Latte",
+          "price": 4.75,
+          "description": "Espresso with biscuit-spiced sweetness."
+        },
+        {
+          "name": "Salted Caramel Latte",
+          "price": 4.75,
+          "description": "Sweet caramel with a subtle salted finish."
+        }
+      ]
+    },
+    {
+      "name": "Matcha & Chocolate",
+      "slug": "matcha-chocolate",
+      "items": [
+        {
+          "name": "Matcha Latte",
+          "price": 4.5,
+          "description": "Smooth matcha with steamed milk."
+        },
+        {
+          "name": "Iced Matcha Latte",
+          "price": 4.75,
+          "description": "Matcha, cold milk and ice.",
+          "badge": "New"
+        },
+        {
+          "name": "Hot Chocolate",
+          "price": 3.75,
+          "description": "Creamy chocolate served hot."
+        },
+        {
+          "name": "Iced Chocolate",
+          "price": 4.0,
+          "description": "Cold chocolate drink over ice."
+        }
+      ]
+    },
+    {
+      "name": "Fresh Bites",
+      "slug": "fresh-bites",
+      "items": [
+        {
+          "name": "Butter Croissant",
+          "price": 2.5,
+          "description": "Flaky, buttery and baked fresh."
+        },
+        {
+          "name": "Turkey & Cheese Croissant",
+          "price": 4.25,
+          "description": "Warm croissant with turkey and cheese."
+        },
+        {
+          "name": "Halloumi Sandwich",
+          "price": 4.75,
+          "description": "Grilled halloumi with fresh vegetables."
+        },
+        {
+          "name": "Chicken Wrap",
+          "price": 5.5,
+          "description": "Seasoned chicken with fresh fillings."
+        }
+      ]
+    },
+    {
+      "name": "Desserts",
+      "slug": "desserts",
+      "items": [
+        {
+          "name": "Chocolate Brownie",
+          "price": 3.0,
+          "description": "Dense chocolate brownie."
+        },
+        {
+          "name": "Cheesecake Slice",
+          "price": 4.0,
+          "description": "Creamy cheesecake slice."
+        },
+        {
+          "name": "Chocolate Chip Cookie",
+          "price": 2.5,
+          "description": "Soft-centered classic cookie."
+        }
+      ]
+    }
+  ]
+}

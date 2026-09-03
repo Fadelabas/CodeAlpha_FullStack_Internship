@@ -1,0 +1,3 @@
+<?php
+namespace App\Http\Controllers;use App\Models\Order;use App\Models\Receipt;use Illuminate\Http\Request;use Illuminate\Support\Facades\DB;use Illuminate\View\View;
+class ReceiptController extends Controller { public function show(Request $r,Order $order):View{$order->load(['items','receipt.issuer']);if(!$order->receipt){$receipt=DB::transaction(function()use($order,$r){$next=(int)(Receipt::whereYear('issued_at',now()->year)->lockForUpdate()->count()+1);return$order->receipt()->create(['receipt_number'=>'RCPT-'.now()->year.'-'.str_pad((string)$next,6,'0',STR_PAD_LEFT),'issued_by'=>$r->user()->id,'issued_at'=>now()]);});$order->setRelation('receipt',$receipt);}return view('cashier.receipt',compact('order'));}}
