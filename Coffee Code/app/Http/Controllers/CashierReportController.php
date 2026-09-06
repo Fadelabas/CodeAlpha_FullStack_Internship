@@ -27,7 +27,9 @@ class CashierReportController extends Controller
         $cancelledCount = (int) (clone $cancelled)->count();
         $chart = $this->chart($from, $to, in_array($range, ['today', 'yesterday'], true));
 
-        return view('cashier.reports', compact('from', 'to', 'range', 'sales', 'orders', 'types', 'payments', 'items', 'images', 'cancelledCount', 'chart') + ['acceptedCount' => (int) (clone $all)->where('status', 'accepted')->count(), 'totalItems' => (int) $items->sum('quantity'), 'cancelledValue' => (float) (clone $cancelled)->sum('grand_total'), 'recentOrders' => (clone $all)->with('items')->latest('ordered_at')->take(8)->get()]);
+        $totalItems = (int) DB::table('order_items')->join('orders', 'orders.id', '=', 'order_items.order_id')->whereIn('orders.status', ['accepted', 'preparing'])->whereBetween('orders.ordered_at', [$from, $to])->sum('order_items.quantity');
+
+        return view('cashier.reports', compact('from', 'to', 'range', 'sales', 'orders', 'types', 'payments', 'items', 'images', 'cancelledCount', 'chart', 'totalItems') + ['acceptedCount' => (int) (clone $all)->where('status', 'accepted')->count(), 'pendingCount' => (int) (clone $all)->where('status', 'new')->count(), 'cancelledValue' => (float) (clone $cancelled)->sum('grand_total'), 'recentOrders' => (clone $all)->with('items')->latest('ordered_at')->take(8)->get()]);
     }
 
     private function range(Request $request): array
