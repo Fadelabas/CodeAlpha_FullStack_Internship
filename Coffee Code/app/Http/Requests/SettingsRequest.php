@@ -15,9 +15,9 @@ class SettingsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'business_name' => ['required', 'string', 'max:100'], 'short_name' => ['required', 'string', 'max:20'],
+            'home_seasonal_item_id' => ['nullable', 'integer', 'exists:menu_items,id'], 'business_name' => ['required', 'string', 'max:100'], 'short_name' => ['required', 'string', 'max:20'],
             'tagline' => ['required', 'string', 'max:160'], 'phone' => ['required', 'regex:/^[+0-9 ()-]{7,30}$/'],
-            'whatsapp' => ['required', 'regex:/^[+0-9 ()-]{7,30}$/'], 'instagram' => ['nullable', 'regex:/^@?[A-Za-z0-9._]{1,79}$/'],
+            'whatsapp' => ['nullable', 'regex:/^[+0-9 ()-]{7,30}$/'], 'instagram' => ['nullable', 'regex:~^(?:@?[A-Za-z0-9._]{1,79}|https://(?:www\.)?instagram\.com/[^\s]*)$~'], 'tiktok' => ['nullable', 'url:https', 'max:500'],
             'address' => ['required', 'string', 'max:255'], 'opening_hours' => ['required', 'string', 'max:255'],
             'directions_url' => ['required', 'url:http,https', 'max:1000'], 'footer_copy' => ['nullable', 'string', 'max:255'],
             'seo_title' => ['required', 'string', 'max:70'], 'seo_description' => ['required', 'string', 'max:170'],

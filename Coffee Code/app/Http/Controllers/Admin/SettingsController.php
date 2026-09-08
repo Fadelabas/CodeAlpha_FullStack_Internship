@@ -17,7 +17,7 @@ class SettingsController extends Controller
     public function edit(Request $request): View
     {
         abort_unless($request->user()->isSuperAdmin(), 403);
-        return view('admin.settings', ['settings' => SiteSetting::values()]);
+        return view('admin.settings', ['settings' => SiteSetting::values(), 'homeSeasonalItems' => \App\Models\MenuItem::orderBy('name')->get(['id','name','active','available'])]);
     }
 
     public function update(SettingsRequest $request): RedirectResponse

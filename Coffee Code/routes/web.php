@@ -59,6 +59,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/profile',[ProfileController::class,'edit'])->name('profile.edit');Route::put('/profile',[ProfileController::class,'update'])->name('profile.update');
     Route::get('/settings', [SettingsController::class, 'edit'])->name('settings.edit');
     Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');
+    Route::patch('/feedback/{testimonial}', function (\Illuminate\Http\Request $request, \App\Models\Testimonial $testimonial) {
+        $data=$request->validate(['status'=>'required|in:approved,rejected']);
+        $testimonial->update($data + ['active'=>$data['status']==='approved']);
+        return back()->with('success','Feedback moderation saved.');
+    })->name('feedback.moderate');
     Route::get('/messages', [ContactMessageController::class, 'index'])->name('messages.index');
     Route::get('/messages/{contactMessage}', [ContactMessageController::class, 'show'])->name('messages.show');
     Route::patch('/messages/{contactMessage}', [ContactMessageController::class, 'toggle'])->name('messages.toggle');

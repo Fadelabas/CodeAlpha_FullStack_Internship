@@ -27,7 +27,7 @@ class DatabaseSeeder extends Seeder
                 $name = str_replace('CaffÃ¨', 'Caffè', $item['name']);
                 MenuItem::updateOrCreate(['slug' => Str::slug($name)], [
                     'menu_category_id' => $category->id, 'name' => $name, 'description' => $item['description'], 'price' => $item['price'],
-                    'badge' => $item['badge'] ?? null, 'featured' => in_array($name, $featured, true), 'available' => true, 'active' => true,
+                    'signature' => in_array($name, $featured, true), 'home_bites' => in_array(Str::slug($name), ['butter-croissant','turkey-cheese-croissant','halloumi-sandwich'], true), 'badge' => $item['badge'] ?? null, 'featured' => in_array(Str::slug($name), ['cappuccino','iced-spanish-latte','pistachio-latte','iced-matcha-latte','butter-croissant','cheesecake-slice'], true), 'available' => true, 'active' => true,
                     'sort_order' => $itemIndex, 'image_path' => Str::slug($name) === 'pistachio-latte' ? 'images/menu/pistachio-latte-v2.webp' : 'images/menu/'.Str::slug($name).'.webp',
                 ]);
             }
@@ -53,17 +53,18 @@ class DatabaseSeeder extends Seeder
             ['Karim', 'The iced Spanish latte has become part of my daily ritual.', 5],
             ['Lina', 'Coffee, fresh bites and a place that always feels considered.', 5],
         ] as $i => $review) {
-            Testimonial::updateOrCreate(['customer_name' => $review[0]], ['quote' => $review[1], 'rating' => $review[2], 'sort_order' => $i, 'active' => true]);
+            Testimonial::updateOrCreate(['customer_name' => $review[0]], ['status' => 'approved', 'quote' => $review[1], 'rating' => $review[2], 'sort_order' => $i, 'active' => true]);
         }
         $settings = [
+            'home_seasonal_item_id' => (string) MenuItem::where('slug','pistachio-latte')->value('id'),
             'business_name' => 'Coffee Code', 'short_name' => 'C&C', 'tagline' => 'Precision in every cup', 'phone' => '+961 70 000 000',
             'whatsapp' => '+961 70 000 000', 'instagram' => 'coffee.code_cafe', 'address' => 'Ferzoul, Zahle, Lebanon',
             'opening_hours' => 'Open Daily — 7:00 AM to 12:00 AM', 'directions_url' => 'https://www.google.com/maps/search/?api=1&query=Ferzoul%2C+Zahle%2C+Lebanon',
             'hero_eyebrow' => 'COFFEE CODE · FERZOUL, ZAHLE', 'hero_headline' => 'Precision in Every Cup.',
-            'hero_copy' => 'Fresh bites, signature drinks and carefully crafted coffee — every day from 7 AM until midnight.',
-            'hero_cta_primary_label' => 'Explore Menu', 'hero_cta_primary_url' => '/menu', 'hero_cta_secondary_label' => 'Visit Coffee Code', 'hero_cta_secondary_url' => '/visit-us',
+            'hero_copy' => 'Coffee crafted with intention. Fresh bites made for every moment.',
+            'hero_cta_primary_label' => 'Explore Menu', 'hero_cta_primary_url' => '/menu', 'hero_cta_secondary_label' => 'Visit Us', 'hero_cta_secondary_url' => '/visit-us',
             'hero_image' => 'images/brand/hero-coffee-code-v2.webp', 'logo' => 'reference/coffee-code-logo.png', 'favicon' => 'reference/coffee-code-logo-512.png',
-            'signature_heading' => 'Signatures, precisely made.', 'signature_copy' => 'Four favourites. One unmistakable Coffee Code ritual.',
+            'signature_heading' => 'One unmistakable character.', 'signature_copy' => 'Four favourites. One unmistakable Coffee Code ritual.',
             'footer_copy' => 'Precision in every cup · Ferzoul, Zahle', 'seo_title' => 'Coffee Code | Specialty Coffee in Ferzoul, Zahle',
             'seo_description' => 'Coffee Code in Ferzoul, Zahle — carefully crafted coffee, signature drinks and fresh bites, open daily from 7 AM to midnight.',
         ];

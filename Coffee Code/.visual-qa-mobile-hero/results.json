@@ -1,0 +1,65 @@
+[
+  {
+    "viewport": "360x800",
+    "layout": {
+      "headerBottom": 68,
+      "heroHeight": 600,
+      "eyebrowTop": 132,
+      "headingRight": 346,
+      "buttonsBottom": 385.578125,
+      "viewportWidth": 360,
+      "scrollWidth": 360,
+      "imageLoaded": true
+    },
+    "checks": {
+      "noNavbarOverlap": true,
+      "textAppearsEarly": true,
+      "headingNotClipped": true,
+      "buttonsVisibleInHero": true,
+      "noHorizontalOverflow": true,
+      "backgroundLoaded": true
+    }
+  },
+  {
+    "viewport": "390x844",
+    "layout": {
+      "headerBottom": 68,
+      "heroHeight": 600,
+      "eyebrowTop": 132,
+      "headingRight": 376,
+      "buttonsBottom": 389.015625,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "imageLoaded": true
+    },
+    "checks": {
+      "noNavbarOverlap": true,
+      "textAppearsEarly": true,
+      "headingNotClipped": true,
+      "buttonsVisibleInHero": true,
+      "noHorizontalOverflow": true,
+      "backgroundLoaded": true
+    }
+  },
+  {
+    "viewport": "430x932",
+    "layout": {
+      "headerBottom": 68,
+      "heroHeight": 600,
+      "eyebrowTop": 132,
+      "headingRight": 416,
+      "buttonsBottom": 397.265625,
+      "viewportWidth": 430,
+      "scrollWidth": 430,
+      "imageLoaded": true
+    },
+    "checks": {
+      "noNavbarOverlap": true,
+      "textAppearsEarly": true,
+      "headingNotClipped": true,
+      "buttonsVisibleInHero": true,
+      "noHorizontalOverflow": true,
+      "backgroundLoaded": true
+    }
+  }
+]

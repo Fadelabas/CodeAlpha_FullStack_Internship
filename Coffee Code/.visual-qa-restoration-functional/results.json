@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Product image opens existing sheet: .home-grid .product-photo",
+    "value": true
+  },
+  {
+    "name": "Product image opens existing sheet: .seasonal-photo",
+    "value": true
+  },
+  {
+    "name": "Product image opens existing sheet: .bite-image",
+    "value": true
+  },
+  {
+    "name": "Product image opens existing sheet: .signature-slide.active .signature-photo",
+    "value": true
+  },
+  {
+    "name": "Six restored teaser actions create six unique entries",
+    "value": true
+  },
+  {
+    "name": "Repeat add increments existing item, not duplicate entry",
+    "value": true
+  },
+  {
+    "name": "Homepage double click adds once",
+    "value": true
+  },
+  {
+    "name": "Homepage CTA label and enabled state restored",
+    "value": true
+  },
+  {
+    "name": "Bites and navbar count correct",
+    "value": true
+  },
+  {
+    "name": "Search returns database item",
+    "value": true
+  },
+  {
+    "name": "WhatsApp formatted",
+    "value": true
+  },
+  {
+    "name": "Invalid checkout stays open with inline errors and cart",
+    "value": true
+  },
+  {
+    "name": "Invalid checkout creates no order",
+    "value": true
+  },
+  {
+    "name": "takeaway success reference and cleared cart",
+    "value": true
+  },
+  {
+    "name": "dine_in success reference and cleared cart",
+    "value": true
+  },
+  {
+    "name": "delivery success reference and cleared cart",
+    "value": true
+  },
+  {
+    "name": "Three valid checkouts create exactly three orders",
+    "value": true
+  },
+  {
+    "name": "QR automatically selects dine-in table",
+    "value": true
+  },
+  {
+    "name": "QR success and exactly one table order",
+    "value": true
+  },
+  {
+    "name": "Cashier receives each order once",
+    "value": true
+  }
+]

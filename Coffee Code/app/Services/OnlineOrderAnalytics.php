@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Models\{ContactMessage, MenuItem, Order};
+use App\Models\{Testimonial, MenuItem, Order};
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -61,7 +61,7 @@ class OnlineOrderAnalytics
             'busy_hours' => $this->busyHours($from, $to),
             'cancellation_reasons' => $this->cancellationReasons($from, $to),
             'recent_orders' => $online()->withCount('items')->latest('ordered_at')->take(7)->get(),
-            'unread_messages' => ContactMessage::whereNull('read_at')->count(),
+            'pending_feedback' => Testimonial::where('status', 'pending')->count(),
         ];
     }
 

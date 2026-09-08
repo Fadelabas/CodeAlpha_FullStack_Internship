@@ -88,6 +88,6 @@ class MenuItemController extends Controller
 
     private function data(MenuItemRequest $r): array
     {
-        return $r->safe()->except('image') + ['featured' => $r->boolean('featured'), 'available' => $r->boolean('available'), 'active' => $r->boolean('active')];
+        return $r->safe()->except('image') + ['signature' => $r->boolean('signature'), 'home_bites' => $r->boolean('home_bites'), 'featured' => $r->boolean('featured'), 'available' => $r->boolean('available'), 'active' => $r->boolean('active')];
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\GalleryItem;
+use App\Models\BeanMomentImage;
 use App\Models\MenuCategory;
 use App\Models\MenuItem;
 use App\Models\SiteSetting;
@@ -30,15 +31,21 @@ class PublicController extends Controller
     public function home(): View
     {
         $publishedItems = fn ($query) => $query->where('active', true)->where('available', true)->orderBy('sort_order');
+        $beanImages = BeanMomentImage::where('active', true)->orderBy('sort_order')->orderBy('id')->get();
+        if ($beanImages->isEmpty()) {
+            $beanImages = collect(config('website.bean_moment_demo_images'))->map(fn ($image) => (object) [
+                'image_url' => asset($image['path']), 'alt_text' => $image['alt_text'],
+            ]);
+        }
 
         return view('public.home', $this->shared() + [
-            'featured' => MenuItem::with('category')->where('active', true)->where('available', true)->where('featured', true)->orderBy('sort_order')->take(4)->get(),
+            'beanImages' => $beanImages,
+            'freshBites' => MenuItem::whereHas('category', fn ($q) => $q->where('active', true))->where('home_bites', true)->where('available', true)->where('active', true)->orderBy('sort_order')->get(),
+            'featured' => MenuItem::with('category')->where('active', true)->where('available', true)->where('signature', true)->whereHas('category', fn ($q) => $q->where('active', true))->orderBy('sort_order')->get(),
             'categories' => MenuCategory::with(['items' => $publishedItems])->where('active', true)->orderBy('sort_order')->get(),
-            'previewItems' => MenuItem::with('category')->where('active', true)->where('available', true)->whereIn('slug', ['cappuccino', 'iced-spanish-latte', 'pistachio-latte', 'iced-matcha-latte', 'butter-croissant', 'cheesecake-slice'])->get(),
-            'seasonal' => MenuItem::where('slug', 'pistachio-latte')->where('active', true)->where('available', true)->first(),
-            'stages' => StoryStage::where('active', true)->orderBy('sort_order')->get(),
-            'gallery' => GalleryItem::where('active', true)->orderBy('sort_order')->get(),
-            'testimonials' => Testimonial::where('active', true)->orderBy('sort_order')->get(),
+            'previewItems' => MenuItem::with('category')->where('active', true)->where('available', true)->where('featured', true)->whereHas('category', fn ($q) => $q->where('active', true))->orderBy(MenuCategory::select('sort_order')->whereColumn('menu_categories.id', 'menu_items.menu_category_id'))->orderBy('sort_order')->orderBy('id')->get(),
+            'seasonal' => MenuItem::whereKey(SiteSetting::values()['home_seasonal_item_id'] ?? null)->where('active', true)->where('available', true)->whereHas('category', fn ($q) => $q->where('active', true))->first(),
+            'testimonials' => Testimonial::where('status', 'approved')->where('active', true)->orderBy('sort_order')->get(),
         ]);
     }
 
@@ -54,7 +61,7 @@ class PublicController extends Controller
 
     public function gallery(): View
     {
-        return view('public.gallery', $this->shared() + ['gallery' => GalleryItem::where('active', true)->orderBy('sort_order')->get()]);
+        return view('public.gallery', $this->shared() + ['gallery' => GalleryItem::where('active', true)->orderBy('sort_order')->orderBy('id')->paginate(12)]);
     }
 
     public function visit(): View

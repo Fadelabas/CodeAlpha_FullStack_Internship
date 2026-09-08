@@ -1,0 +1,174 @@
+[
+  {
+    "name": "1920 hero visible",
+    "value": true
+  },
+  {
+    "name": "1920 no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "1440 hero visible",
+    "value": true
+  },
+  {
+    "name": "1440 no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "1366 hero visible",
+    "value": true
+  },
+  {
+    "name": "1366 no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "1024 hero visible",
+    "value": true
+  },
+  {
+    "name": "1024 no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "768 hero visible",
+    "value": true
+  },
+  {
+    "name": "768 no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "768 nav opens",
+    "value": true
+  },
+  {
+    "name": "430 hero visible",
+    "value": true
+  },
+  {
+    "name": "430 no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "430 nav opens",
+    "value": true
+  },
+  {
+    "name": "390 hero visible",
+    "value": true
+  },
+  {
+    "name": "390 no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "390 nav opens",
+    "value": true
+  },
+  {
+    "name": "375 hero visible",
+    "value": true
+  },
+  {
+    "name": "375 no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "375 nav opens",
+    "value": true
+  },
+  {
+    "name": "360 hero visible",
+    "value": true
+  },
+  {
+    "name": "360 no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "360 nav opens",
+    "value": true
+  },
+  {
+    "name": "Pistachio double click adds once",
+    "value": true
+  },
+  {
+    "name": "Pistachio label and enabled state restored",
+    "value": true
+  },
+  {
+    "name": "Bites and navbar count correct",
+    "value": true
+  },
+  {
+    "name": "Search returns database item",
+    "value": true
+  },
+  {
+    "name": "WhatsApp formatted",
+    "value": true
+  },
+  {
+    "name": "Invalid checkout stays open with inline errors and cart",
+    "value": true
+  },
+  {
+    "name": "Invalid checkout creates no order",
+    "value": true
+  },
+  {
+    "name": "takeaway success reference and cleared cart",
+    "value": true
+  },
+  {
+    "name": "dine_in success reference and cleared cart",
+    "value": true
+  },
+  {
+    "name": "delivery success reference and cleared cart",
+    "value": true
+  },
+  {
+    "name": "Three valid checkouts create exactly three orders",
+    "value": true
+  },
+  {
+    "name": "QR automatically selects dine-in table",
+    "value": true
+  },
+  {
+    "name": "QR success and exactly one table order",
+    "value": true
+  },
+  {
+    "name": "Cashier receives each order once",
+    "value": true
+  },
+  {
+    "name": "CMS bulk upload saved two images",
+    "value": true
+  },
+  {
+    "name": "CMS images crossfade automatically",
+    "value": true
+  },
+  {
+    "name": "Reduced motion pauses slideshow",
+    "value": true
+  },
+  {
+    "name": "One image has no slideshow control",
+    "value": true
+  },
+  {
+    "name": "Zero images uses original fallback",
+    "value": true
+  },
+  {
+    "name": "See all bites selects proper category",
+    "value": true
+  }
+]

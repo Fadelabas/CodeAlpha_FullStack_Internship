@@ -1,0 +1,33 @@
+import { spawn, execFileSync } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+const out=resolve('.visual-qa-public-cms');mkdirSync(out,{recursive:true});
+const chrome=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--disable-gpu','--no-sandbox','--disable-crash-reporter','--remote-debugging-port=9344',`--user-data-dir=${out}/chrome-profile`,'about:blank'],{windowsHide:true});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));let seq=0,ws;
+async function call(method,params={}){const id=++seq;return new Promise((resolve,reject)=>{const listener=e=>{const m=JSON.parse(e.data);if(m.id!==id)return;ws.removeEventListener('message',listener);m.error?reject(m.error):resolve(m.result)};ws.addEventListener('message',listener);ws.send(JSON.stringify({id,method,params}))})}
+async function evaluate(expression){const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value}
+const base=process.env.QA_URL||'http://127.0.0.1:8018/';
+async function navigate(path=''){await call('Page.navigate',{url:base+path});await wait(2300)}
+async function click(selector){const p=await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)throw Error('Missing '+${JSON.stringify(selector)});e.scrollIntoView({block:'center',behavior:'instant'});const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);await wait(150);await call('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,...p});await call('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,...p});await wait(350);}
+async function shot(name){const s=await call('Page.captureScreenshot',{format:'png'});writeFileSync(out+'/'+name+'.png',Buffer.from(s.data,'base64'))}
+const results=[];function check(name,value){results.push({name,value});if(!value)throw Error(name)}
+try{
+ for(let i=0;i<40;i++){try{const tabs=await fetch('http://127.0.0.1:9344/json').then(r=>r.json());ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.addEventListener('open',r,{once:true}));break}catch{await wait(200)}}
+ await call('Page.enable');await call('Runtime.enable');
+ await call('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+
+
+ await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ await navigate('contact');await evaluate(`(()=>{const f=document.querySelector('.contact-form');f.elements.name.value='Browser Feedback Guest';f.elements.phone.value='70123456';f.elements.rating.value='5';f.elements.feedback.value='A warm welcome and carefully prepared coffee.';})()`);await click('.contact-form button[type=submit]');await wait(600);check('Feedback thanks customer',await evaluate(`document.querySelector('.notice.success')?.textContent==='Thank you for your feedback.'`));await shot('feedback-success');
+ await navigate();check('Pending feedback not public',await evaluate(`!document.querySelector('.testimonial-track').textContent.includes('Browser Feedback Guest')`));
+ await navigate('admin/login');await evaluate(`document.querySelector('[name=email]').value='qa@example.test';document.querySelector('[name=password]').value='Local-QA-Only-2026'`);await click('form button');await wait(700);
+ await navigate('admin/content/testimonials');await shot('moderation-pending');await evaluate(`document.querySelectorAll('tr').forEach(row=>{if(row.textContent.includes('Browser Feedback Guest'))row.querySelector('button[value=approved]').click()})`);await wait(800);
+ await navigate();check('Approved feedback is public',await evaluate(`document.querySelector('.testimonial-track').textContent.includes('Browser Feedback Guest')`));
+ await navigate('admin/content/testimonials');await evaluate(`document.querySelectorAll('tr').forEach(row=>{if(row.textContent.includes('Browser Feedback Guest'))row.querySelector('button[value=rejected]').click()})`);await wait(800);await navigate();check('Rejected feedback hidden again',await evaluate(`!document.querySelector('.testimonial-track').textContent.includes('Browser Feedback Guest')`));
+ await navigate('admin/content/gallery/create');await evaluate(`document.querySelector('[name=alt_text]').value='Gallery browser upload';document.querySelector('[name=caption]').value='Coffee in the afternoon';`);
+ const doc=await call('DOM.getDocument');const input=await call('DOM.querySelector',{nodeId:doc.root.nodeId,selector:'input[type=file]'});await call('DOM.setFileInputFiles',{nodeId:input.nodeId,files:[resolve('public/images/brand/precision-pour.webp'),resolve('public/images/menu/cappuccino.webp')]});await click('.form-actions button');await wait(600);check('Gallery bulk upload succeeds',await evaluate(`document.body.textContent.includes('Images uploaded.')`));await shot('gallery-admin');
+ await navigate('gallery');await click('[data-lightbox-src]');await shot('lightbox-mobile');const first=await evaluate(`document.querySelector('[data-lightbox] img').src`);await click('[data-lightbox-next]');check('Lightbox next changes image',await evaluate(`document.querySelector('[data-lightbox] img').src!==${JSON.stringify(first)}`));await call('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowLeft',code:'ArrowLeft'});check('Lightbox keyboard previous',await evaluate(`document.querySelector('[data-lightbox] img').src===${JSON.stringify(first)}`));await click('[data-lightbox-close]');
+ await navigate();check('Slideshow defers secondary sources',await evaluate(`[...document.querySelectorAll('[data-story-slide]')].slice(1).every(i=>!i.hasAttribute('src')&&i.hasAttribute('data-src'))`));await evaluate(`document.querySelector('[data-bean-moment]').scrollIntoView({block:'center',behavior:'instant'})`);await wait(2600);check('Mobile slideshow advances on screen',await evaluate(`document.querySelectorAll('[data-story-slide][src]').length>=2`));await shot('mobile-slideshow');
+ await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await navigate();await evaluate(`document.querySelector('[data-bean-moment]').scrollIntoView({block:'center',behavior:'instant'})`);await wait(2300);check('Reduced motion keeps first image',await evaluate(`document.querySelectorAll('[data-story-slide][src]').length===1`));
+ console.log(JSON.stringify(results,null,2));
+}finally{writeFileSync(out+'/results.json',JSON.stringify(results,null,2));ws?.close();chrome.kill()}

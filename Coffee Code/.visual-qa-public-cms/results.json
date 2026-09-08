@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Feedback thanks customer",
+    "value": true
+  },
+  {
+    "name": "Pending feedback not public",
+    "value": true
+  },
+  {
+    "name": "Approved feedback is public",
+    "value": true
+  },
+  {
+    "name": "Rejected feedback hidden again",
+    "value": true
+  },
+  {
+    "name": "Gallery bulk upload succeeds",
+    "value": true
+  },
+  {
+    "name": "Lightbox next changes image",
+    "value": true
+  },
+  {
+    "name": "Lightbox keyboard previous",
+    "value": true
+  },
+  {
+    "name": "Slideshow defers secondary sources",
+    "value": true
+  },
+  {
+    "name": "Mobile slideshow advances on screen",
+    "value": true
+  },
+  {
+    "name": "Reduced motion keeps first image",
+    "value": true
+  }
+]

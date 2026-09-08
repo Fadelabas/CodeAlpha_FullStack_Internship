@@ -1,20 +1,12 @@
 <?php
-
 namespace App\Http\Controllers;
-
 use App\Http\Requests\ContactRequest;
-use App\Models\ContactMessage;
+use App\Models\Testimonial;
 use Illuminate\Http\RedirectResponse;
-
-class ContactController extends Controller
-{
-    public function store(ContactRequest $request): RedirectResponse
-    {
-        $data = $request->validated();
-        unset($data['website']);
-        $data['ip_hash'] = hash_hmac('sha256', (string) $request->ip(), config('app.key'));
-        ContactMessage::create($data);
-
-        return back()->with('success', 'Thank you — your message is safely with our team.');
-    }
+class ContactController extends Controller {
+ public function store(ContactRequest $request): RedirectResponse {
+  $data=$request->validated();
+  Testimonial::create(['customer_name'=>$data['name'],'quote'=>$data['feedback'],'rating'=>$data['rating'],'phone'=>$data['phone']??null,'email'=>$data['email']??null,'active'=>false,'status'=>'pending','sort_order'=>0]);
+  return back()->with('success','Thank you for your feedback.');
+ }
 }

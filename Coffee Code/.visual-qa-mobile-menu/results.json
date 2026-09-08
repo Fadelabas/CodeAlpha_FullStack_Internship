@@ -1,0 +1,230 @@
+[
+  {
+    "viewport": "360x800",
+    "data": {
+      "panel": {
+        "top": 76,
+        "bottom": 487,
+        "width": 336,
+        "scrollHeight": 409,
+        "clientHeight": 409
+      },
+      "closeElements": 0,
+      "toggleLabel": "Close menu",
+      "toggleSize": [
+        44,
+        44
+      ],
+      "bodyOverflow": "hidden",
+      "order": {
+        "width": 143.296875,
+        "height": 56,
+        "panelRatio": 0.42647879464285715,
+        "title": "Order",
+        "subtitlePresent": false,
+        "subtitleTextPresent": false,
+        "badge": {
+          "width": 34,
+          "gap": 8,
+          "left": 95.296875,
+          "rightPadding": 14
+        }
+      },
+      "socials": [
+        {
+          "name": "Instagram",
+          "height": 46,
+          "icon": true,
+          "href": "https://www.instagram.com/coffee.code_cafe"
+        },
+        {
+          "name": "WhatsApp",
+          "height": 46,
+          "icon": true,
+          "href": "https://wa.me/96170000000"
+        }
+      ],
+      "allControlsInside": true,
+      "overflow": false
+    },
+    "checks": {
+      "oneClose": true,
+      "touchTarget": true,
+      "bodyLocked": true,
+      "compactOrder": true,
+      "socialsReadable": true,
+      "fits": true
+    }
+  },
+  {
+    "viewport": "375x812",
+    "data": {
+      "panel": {
+        "top": 76,
+        "bottom": 487,
+        "width": 351,
+        "scrollHeight": 409,
+        "clientHeight": 409
+      },
+      "closeElements": 0,
+      "toggleLabel": "Close menu",
+      "toggleSize": [
+        44,
+        44
+      ],
+      "bodyOverflow": "hidden",
+      "order": {
+        "width": 143.296875,
+        "height": 56,
+        "panelRatio": 0.4082532051282051,
+        "title": "Order",
+        "subtitlePresent": false,
+        "subtitleTextPresent": false,
+        "badge": {
+          "width": 34,
+          "gap": 8,
+          "left": 95.296875,
+          "rightPadding": 14
+        }
+      },
+      "socials": [
+        {
+          "name": "Instagram",
+          "height": 46,
+          "icon": true,
+          "href": "https://www.instagram.com/coffee.code_cafe"
+        },
+        {
+          "name": "WhatsApp",
+          "height": 46,
+          "icon": true,
+          "href": "https://wa.me/96170000000"
+        }
+      ],
+      "allControlsInside": true,
+      "overflow": false
+    },
+    "checks": {
+      "oneClose": true,
+      "touchTarget": true,
+      "bodyLocked": true,
+      "compactOrder": true,
+      "socialsReadable": true,
+      "fits": true
+    }
+  },
+  {
+    "viewport": "390x844",
+    "data": {
+      "panel": {
+        "top": 76,
+        "bottom": 535,
+        "width": 366,
+        "scrollHeight": 457,
+        "clientHeight": 457
+      },
+      "closeElements": 0,
+      "toggleLabel": "Close menu",
+      "toggleSize": [
+        44,
+        44
+      ],
+      "bodyOverflow": "hidden",
+      "order": {
+        "width": 143.296875,
+        "height": 58,
+        "panelRatio": 0.3915215163934426,
+        "title": "Order",
+        "subtitlePresent": false,
+        "subtitleTextPresent": false,
+        "badge": {
+          "width": 34,
+          "gap": 8,
+          "left": 95.296875,
+          "rightPadding": 14
+        }
+      },
+      "socials": [
+        {
+          "name": "Instagram",
+          "height": 46,
+          "icon": true,
+          "href": "https://www.instagram.com/coffee.code_cafe"
+        },
+        {
+          "name": "WhatsApp",
+          "height": 46,
+          "icon": true,
+          "href": "https://wa.me/96170000000"
+        }
+      ],
+      "allControlsInside": true,
+      "overflow": false
+    },
+    "checks": {
+      "oneClose": true,
+      "touchTarget": true,
+      "bodyLocked": true,
+      "compactOrder": true,
+      "socialsReadable": true,
+      "fits": true
+    }
+  },
+  {
+    "viewport": "430x932",
+    "data": {
+      "panel": {
+        "top": 76,
+        "bottom": 535,
+        "width": 406,
+        "scrollHeight": 457,
+        "clientHeight": 457
+      },
+      "closeElements": 0,
+      "toggleLabel": "Close menu",
+      "toggleSize": [
+        44,
+        44
+      ],
+      "bodyOverflow": "hidden",
+      "order": {
+        "width": 143.296875,
+        "height": 58,
+        "panelRatio": 0.35294796798029554,
+        "title": "Order",
+        "subtitlePresent": false,
+        "subtitleTextPresent": false,
+        "badge": {
+          "width": 34,
+          "gap": 8,
+          "left": 95.296875,
+          "rightPadding": 14
+        }
+      },
+      "socials": [
+        {
+          "name": "Instagram",
+          "height": 46,
+          "icon": true,
+          "href": "https://www.instagram.com/coffee.code_cafe"
+        },
+        {
+          "name": "WhatsApp",
+          "height": 46.000030517578125,
+          "icon": true,
+          "href": "https://wa.me/96170000000"
+        }
+      ],
+      "allControlsInside": true,
+      "overflow": false
+    },
+    "checks": {
+      "oneClose": true,
+      "touchTarget": true,
+      "bodyLocked": true,
+      "compactOrder": true,
+      "socialsReadable": true,
+      "fits": true
+    }
+  }
+]

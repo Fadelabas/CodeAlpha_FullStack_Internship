@@ -1,0 +1,130 @@
+[
+  {
+    "name": "1920 hero visible",
+    "value": true
+  },
+  {
+    "name": "1920 closed checkout stays hidden",
+    "value": true
+  },
+  {
+    "name": "1920 no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "1440 hero visible",
+    "value": true
+  },
+  {
+    "name": "1440 closed checkout stays hidden",
+    "value": true
+  },
+  {
+    "name": "1440 no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "1366 hero visible",
+    "value": true
+  },
+  {
+    "name": "1366 closed checkout stays hidden",
+    "value": true
+  },
+  {
+    "name": "1366 no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "1024 hero visible",
+    "value": true
+  },
+  {
+    "name": "1024 closed checkout stays hidden",
+    "value": true
+  },
+  {
+    "name": "1024 no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "768 hero visible",
+    "value": true
+  },
+  {
+    "name": "768 closed checkout stays hidden",
+    "value": true
+  },
+  {
+    "name": "768 no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "768 nav opens",
+    "value": true
+  },
+  {
+    "name": "430 hero visible",
+    "value": true
+  },
+  {
+    "name": "430 closed checkout stays hidden",
+    "value": true
+  },
+  {
+    "name": "430 no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "430 nav opens",
+    "value": true
+  },
+  {
+    "name": "390 hero visible",
+    "value": true
+  },
+  {
+    "name": "390 closed checkout stays hidden",
+    "value": true
+  },
+  {
+    "name": "390 no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "390 nav opens",
+    "value": true
+  },
+  {
+    "name": "375 hero visible",
+    "value": true
+  },
+  {
+    "name": "375 closed checkout stays hidden",
+    "value": true
+  },
+  {
+    "name": "375 no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "375 nav opens",
+    "value": true
+  },
+  {
+    "name": "360 hero visible",
+    "value": true
+  },
+  {
+    "name": "360 closed checkout stays hidden",
+    "value": true
+  },
+  {
+    "name": "360 no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "360 nav opens",
+    "value": true
+  }
+]

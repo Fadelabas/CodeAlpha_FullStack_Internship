@@ -121,14 +121,14 @@ class CoffeeCodeTest extends TestCase
 
     public function test_contact_validation_storage_honeypot_and_rate_limit(): void
     {
-        $this->post('/contact', ['name' => 'A', 'message' => 'short'])->assertSessionHasErrors('message');
-        $this->post('/contact', ['name' => 'Maya', 'email' => 'maya@example.com', 'message' => 'I would like to ask about a group visit.'])->assertSessionHasNoErrors();
-        $this->assertDatabaseHas('contact_messages', ['email' => 'maya@example.com']);
-        $this->post('/contact', ['name' => 'Bot', 'message' => 'This is long enough to validate.', 'website' => 'spam.example'])->assertSessionHasErrors();
+        $this->post('/contact', ['rating' => 5, 'name' => 'A', 'feedback' => 'short'])->assertSessionHasErrors('feedback');
+        $this->post('/contact', ['rating' => 5, 'name' => 'Maya', 'email' => 'maya@example.com', 'feedback' => 'I would like to ask about a group visit.'])->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('testimonials', ['email' => 'maya@example.com']);
+        $this->post('/contact', ['rating' => 5, 'name' => 'Bot', 'feedback' => 'This is long enough to validate.', 'website' => 'spam.example'])->assertSessionHasErrors();
         for ($attempt = 0; $attempt < 2; $attempt++) {
-            $this->post('/contact', ['name' => 'Guest', 'message' => 'A valid extra contact message.']);
+            $this->post('/contact', ['rating' => 5, 'name' => 'Guest', 'feedback' => 'A valid extra contact message.']);
         }
-        $this->post('/contact', ['name' => 'Guest', 'message' => 'One request too many for the limit.'])->assertTooManyRequests();
+        $this->post('/contact', ['rating' => 5, 'name' => 'Guest', 'feedback' => 'One request too many for the limit.'])->assertTooManyRequests();
     }
 
     public function test_unavailable_item_has_no_order_control(): void

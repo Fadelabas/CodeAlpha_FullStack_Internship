@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Pistachio double click adds once",
+    "value": true
+  },
+  {
+    "name": "Pistachio label and enabled state restored",
+    "value": true
+  },
+  {
+    "name": "Bites and navbar count correct",
+    "value": true
+  },
+  {
+    "name": "Search returns database item",
+    "value": true
+  },
+  {
+    "name": "WhatsApp formatted",
+    "value": true
+  },
+  {
+    "name": "Invalid checkout stays open with inline errors and cart",
+    "value": true
+  },
+  {
+    "name": "Invalid checkout creates no order",
+    "value": true
+  },
+  {
+    "name": "takeaway success reference and cleared cart",
+    "value": true
+  },
+  {
+    "name": "dine_in success reference and cleared cart",
+    "value": true
+  },
+  {
+    "name": "delivery success reference and cleared cart",
+    "value": true
+  },
+  {
+    "name": "Three valid checkouts create exactly three orders",
+    "value": true
+  },
+  {
+    "name": "QR automatically selects dine-in table",
+    "value": true
+  },
+  {
+    "name": "QR success and exactly one table order",
+    "value": true
+  },
+  {
+    "name": "Cashier receives each order once",
+    "value": true
+  }
+]

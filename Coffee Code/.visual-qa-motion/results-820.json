@@ -1,0 +1,70 @@
+[
+  {
+    "name": "Public motion JavaScript initialized",
+    "value": true
+  },
+  {
+    "name": "Hero starts with active motion",
+    "value": true
+  },
+  {
+    "name": "menu initiates visible motion",
+    "value": true
+  },
+  {
+    "name": "precision initiates visible motion",
+    "value": true
+  },
+  {
+    "name": "seasonal initiates visible motion",
+    "value": true
+  },
+  {
+    "name": "signature initiates visible motion",
+    "value": true
+  },
+  {
+    "name": "bean initiates visible motion",
+    "value": true
+  },
+  {
+    "name": "bites initiates visible motion",
+    "value": true
+  },
+  {
+    "name": "moments initiates visible motion",
+    "value": true
+  },
+  {
+    "name": "visit initiates visible motion",
+    "value": false
+  },
+  {
+    "name": "testimonials initiates visible motion",
+    "value": false
+  },
+  {
+    "name": "Section reveal API ran",
+    "value": true
+  },
+  {
+    "name": "Bean slideshow advances automatically",
+    "value": true
+  },
+  {
+    "name": "Signature advances automatically",
+    "value": true
+  },
+  {
+    "name": "Testimonials advance automatically",
+    "value": true
+  },
+  {
+    "name": "Cart drawer is animating",
+    "value": true
+  },
+  {
+    "name": "No horizontal overflow",
+    "value": true
+  }
+]

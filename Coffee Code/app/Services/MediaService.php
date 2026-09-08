@@ -9,7 +9,7 @@ use Illuminate\Validation\ValidationException;
 
 class MediaService
 {
-    private const IMAGE_DIRECTORIES = ['menu', 'brand', 'hero', 'story', 'gallery', 'testimonials'];
+    private const IMAGE_DIRECTORIES = ['menu', 'brand', 'hero', 'story', 'gallery', 'testimonials', 'bean-moment'];
 
     public function storeImage(UploadedFile $file, string $directory): string
     {
@@ -26,6 +26,16 @@ class MediaService
         };
         if ($image === false) {
             throw ValidationException::withMessages(['image' => 'The image could not be decoded safely.']);
+        }
+
+        $maxEdge = match ($directory) { 'menu' => 960, 'testimonials' => 480, default => 1400 };
+        if (in_array($directory, ['bean-moment', 'gallery', 'menu', 'testimonials'], true) && max($info[0], $info[1]) > $maxEdge) {
+            $scale = $maxEdge / max($info[0], $info[1]);
+            $resized = imagescale($image, (int) round($info[0] * $scale), (int) round($info[1] * $scale));
+            if ($resized !== false) {
+                imagedestroy($image);
+                $image = $resized;
+            }
         }
 
         $path = trim($directory, '/').'/'.Str::uuid().'.webp';

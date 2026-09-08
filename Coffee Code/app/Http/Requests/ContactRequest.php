@@ -20,6 +20,6 @@ class ContactRequest extends FormRequest
 
     public function rules(): array
     {
-        return ['name' => ['required', 'string', 'max:100'], 'email' => ['nullable', 'email', 'max:255'], 'phone' => ['nullable', 'string', 'max:30'], 'subject' => ['nullable', 'string', 'max:150'], 'message' => ['required', 'string', 'min:10', 'max:3000'], 'website' => ['nullable', 'max:0'], 'spam_detected' => ['prohibited']];
+        return ['name' => ['required', 'string', 'max:100'], 'email' => ['nullable', 'email', 'max:255'], 'phone' => ['nullable', 'string', 'max:30'], 'rating' => ['required', 'integer', 'between:1,5'], 'feedback' => ['required', 'string', 'min:10', 'max:1000'], 'website' => ['nullable', 'max:0'], 'spam_detected' => ['prohibited']];
     }
 }

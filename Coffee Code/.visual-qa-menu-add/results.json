@@ -1,0 +1,386 @@
+[
+  {
+    "name": "360: Home menu cards contain no Add to order text",
+    "value": true
+  },
+  {
+    "name": "360: Home menu controls are circular and 46px",
+    "value": true
+  },
+  {
+    "name": "360: Home has no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "360: Home images are full bleed and use cover",
+    "value": true
+  },
+  {
+    "name": "360: Home name, price and plus share one row",
+    "value": true
+  },
+  {
+    "name": "360: no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "360: every available item has one plus",
+    "value": true
+  },
+  {
+    "name": "360: controls are circular and 46px",
+    "value": true
+  },
+  {
+    "name": "360: controls remain inside their cards",
+    "value": true
+  },
+  {
+    "name": "360: full Menu images are full bleed and use cover",
+    "value": true
+  },
+  {
+    "name": "360: full Menu name, price and plus share one row",
+    "value": true
+  },
+  {
+    "name": "360: visible product image zoom is running",
+    "value": true
+  },
+  {
+    "name": "375: Home menu cards contain no Add to order text",
+    "value": true
+  },
+  {
+    "name": "375: Home menu controls are circular and 46px",
+    "value": true
+  },
+  {
+    "name": "375: Home has no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "375: Home images are full bleed and use cover",
+    "value": true
+  },
+  {
+    "name": "375: Home name, price and plus share one row",
+    "value": true
+  },
+  {
+    "name": "375: no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "375: every available item has one plus",
+    "value": true
+  },
+  {
+    "name": "375: controls are circular and 46px",
+    "value": true
+  },
+  {
+    "name": "375: controls remain inside their cards",
+    "value": true
+  },
+  {
+    "name": "375: full Menu images are full bleed and use cover",
+    "value": true
+  },
+  {
+    "name": "375: full Menu name, price and plus share one row",
+    "value": true
+  },
+  {
+    "name": "375: visible product image zoom is running",
+    "value": true
+  },
+  {
+    "name": "390: Home menu cards contain no Add to order text",
+    "value": true
+  },
+  {
+    "name": "390: Home menu controls are circular and 46px",
+    "value": true
+  },
+  {
+    "name": "390: Home has no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "390: Home images are full bleed and use cover",
+    "value": true
+  },
+  {
+    "name": "390: Home name, price and plus share one row",
+    "value": true
+  },
+  {
+    "name": "390: no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "390: every available item has one plus",
+    "value": true
+  },
+  {
+    "name": "390: controls are circular and 46px",
+    "value": true
+  },
+  {
+    "name": "390: controls remain inside their cards",
+    "value": true
+  },
+  {
+    "name": "390: full Menu images are full bleed and use cover",
+    "value": true
+  },
+  {
+    "name": "390: full Menu name, price and plus share one row",
+    "value": true
+  },
+  {
+    "name": "390: visible product image zoom is running",
+    "value": true
+  },
+  {
+    "name": "click adds exactly one item and quantity",
+    "value": true
+  },
+  {
+    "name": "cart count updates immediately",
+    "value": true
+  },
+  {
+    "name": "button remains plus after click",
+    "value": true
+  },
+  {
+    "name": "click does not reload page",
+    "value": true
+  },
+  {
+    "name": "430: Home menu cards contain no Add to order text",
+    "value": true
+  },
+  {
+    "name": "430: Home menu controls are circular and 46px",
+    "value": true
+  },
+  {
+    "name": "430: Home has no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "430: Home images are full bleed and use cover",
+    "value": true
+  },
+  {
+    "name": "430: Home name, price and plus share one row",
+    "value": true
+  },
+  {
+    "name": "430: no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "430: every available item has one plus",
+    "value": true
+  },
+  {
+    "name": "430: controls are circular and 46px",
+    "value": true
+  },
+  {
+    "name": "430: controls remain inside their cards",
+    "value": true
+  },
+  {
+    "name": "430: full Menu images are full bleed and use cover",
+    "value": true
+  },
+  {
+    "name": "430: full Menu name, price and plus share one row",
+    "value": true
+  },
+  {
+    "name": "430: visible product image zoom is running",
+    "value": true
+  },
+  {
+    "name": "768: Home menu cards contain no Add to order text",
+    "value": true
+  },
+  {
+    "name": "768: Home menu controls are circular and 46px",
+    "value": true
+  },
+  {
+    "name": "768: Home has no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "768: Home images are full bleed and use cover",
+    "value": true
+  },
+  {
+    "name": "768: no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "768: every available item has one plus",
+    "value": true
+  },
+  {
+    "name": "768: controls are circular and 46px",
+    "value": true
+  },
+  {
+    "name": "768: controls remain inside their cards",
+    "value": true
+  },
+  {
+    "name": "768: full Menu images are full bleed and use cover",
+    "value": true
+  },
+  {
+    "name": "768: visible product image zoom is running",
+    "value": true
+  },
+  {
+    "name": "1024: Home menu cards contain no Add to order text",
+    "value": true
+  },
+  {
+    "name": "1024: Home menu controls are circular and 46px",
+    "value": true
+  },
+  {
+    "name": "1024: Home has no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "1024: Home images are full bleed and use cover",
+    "value": true
+  },
+  {
+    "name": "1024: no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "1024: every available item has one plus",
+    "value": true
+  },
+  {
+    "name": "1024: controls are circular and 46px",
+    "value": true
+  },
+  {
+    "name": "1024: controls remain inside their cards",
+    "value": true
+  },
+  {
+    "name": "1024: full Menu images are full bleed and use cover",
+    "value": true
+  },
+  {
+    "name": "1024: visible product image zoom is running",
+    "value": true
+  },
+  {
+    "name": "1366: Home menu cards contain no Add to order text",
+    "value": true
+  },
+  {
+    "name": "1366: Home menu controls are circular and 46px",
+    "value": true
+  },
+  {
+    "name": "1366: Home has no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "1366: Home images are full bleed and use cover",
+    "value": true
+  },
+  {
+    "name": "1366: no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "1366: every available item has one plus",
+    "value": true
+  },
+  {
+    "name": "1366: controls are circular and 46px",
+    "value": true
+  },
+  {
+    "name": "1366: controls remain inside their cards",
+    "value": true
+  },
+  {
+    "name": "1366: full Menu images are full bleed and use cover",
+    "value": true
+  },
+  {
+    "name": "1366: visible product image zoom is running",
+    "value": true
+  },
+  {
+    "name": "1440: Home menu cards contain no Add to order text",
+    "value": true
+  },
+  {
+    "name": "1440: Home menu controls are circular and 46px",
+    "value": true
+  },
+  {
+    "name": "1440: Home has no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "1440: Home images are full bleed and use cover",
+    "value": true
+  },
+  {
+    "name": "desktop card hover turns Cappuccino plus gold before click",
+    "value": true
+  },
+  {
+    "name": "desktop card hover turns Iced Spanish Latte plus gold before click",
+    "value": true
+  },
+  {
+    "name": "desktop card hover turns Pistachio Latte plus gold before click",
+    "value": true
+  },
+  {
+    "name": "1440: no horizontal overflow",
+    "value": true
+  },
+  {
+    "name": "1440: every available item has one plus",
+    "value": true
+  },
+  {
+    "name": "1440: controls are circular and 46px",
+    "value": true
+  },
+  {
+    "name": "1440: controls remain inside their cards",
+    "value": true
+  },
+  {
+    "name": "1440: full Menu images are full bleed and use cover",
+    "value": true
+  },
+  {
+    "name": "1440: visible product image zoom is running",
+    "value": true
+  },
+  {
+    "name": "desktop full Menu card hover turns plus gold before click",
+    "value": true
+  }
+]

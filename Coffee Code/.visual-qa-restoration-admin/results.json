@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Seasonal selector defaults to original Pistachio",
+    "value": true
+  },
+  {
+    "name": "Admin seasonal choice is honored",
+    "value": true
+  },
+  {
+    "name": "Admin can deselect restored teaser item",
+    "value": true
+  },
+  {
+    "name": "Admin can reselect original product",
+    "value": true
+  },
+  {
+    "name": "Original teaser order restored",
+    "value": true
+  },
+  {
+    "name": "Deferred slideshow sources preserved",
+    "value": true
+  },
+  {
+    "name": "Mobile image crossfade still runs",
+    "value": true
+  }
+]

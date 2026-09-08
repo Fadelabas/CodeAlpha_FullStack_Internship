@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Initial gallery limited to twelve",
+    "value": true
+  },
+  {
+    "name": "Load more appends next group",
+    "value": true
+  },
+  {
+    "name": "Lightbox touch swipe changes image",
+    "value": true
+  }
+]
